@@ -4,7 +4,9 @@ Eigenständige Home-Assistant-Integration mit Bluetooth-Treiber und kompakter
 Bedienkarte für Chihiros-RGB-Aquarienlampen. Eine Installation, keine zusätzliche
 Chihiros-Integration, keine zusätzlichen Custom Cards.
 
-![Aquarium-Lichtsteuerung in Home Assistant](docs/images/home-assistant-steuerung.jpg)
+[![In Home Assistant öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vento909works&repository=chihiros-tageslicht&category=integration)
+
+![Aquarium-Lichtsteuerung in Home Assistant](docs/images/home-assistant-steuerung.png)
 
 *Die bisherige, im Alltag verwendete Home-Assistant-Ansicht als Ausgangspunkt
 dieses Projekts. Die neue eigenständige Beta-Karte enthält dieselben grundlegenden
@@ -63,6 +65,25 @@ Die Uhrzeit wird vom Treiber bei jeder neuen Bluetooth-Verbindung synchronisiert
 Es ist keine zusätzliche Chihiros-Installation nötig. Standard-Python-Abhängigkeiten
 installiert Home Assistant automatisch; dafür wird bei der Ersteinrichtung
 Internetzugang benötigt. Der laufende Betrieb nutzt keine Cloud.
+
+## Installation direkt aus GitHub über den Marketplace
+
+Der blaue Knopf oben öffnet dieses Projekt im Marketplace deiner eigenen
+Home-Assistant-Instanz (ab Home Assistant 2026.11). Beim ersten Aufruf gegebenenfalls
+die Adresse deiner Instanz auswählen. Ist das Projekt dort noch unbekannt,
+das Hinzufügen als benutzerdefiniertes Repository bestätigen und anschließend
+**Installieren** wählen. Falls nötig die Vorabversion in der Versionsauswahl
+einblenden. Danach **Chihiros Tageslicht** einrichten und die Lampe auswählen.
+
+Für ältere Installationen mit HACS gibt es den
+[kompatiblen HACS-Link](https://my.home-assistant.io/redirect/hacs_repository/?owner=vento909works&repository=chihiros-tageslicht&category=integration).
+
+Ein Klick bringt dich zur Installation; Bestätigungen und Lampenauswahl bleiben
+in Home Assistant. Die zusätzliche manuelle Dateikopie entfällt. Die Bedienkarte
+ist enthalten und wird anschließend wie unten beschrieben einmalig als Ressource
+und Dashboardkarte hinzugefügt.
+
+Quelle für diesen Installationsweg: [Home Assistant – My-Link für eigene Repositories](https://contributors.home-assistant.io/marketplace/guides/catalog/#the-link-to-your-repository).
 
 ## Bedienkarte hinzufügen
 
