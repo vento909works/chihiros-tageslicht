@@ -1,14 +1,26 @@
 {
   "domain": "chihiros_daylight",
   "name": "Chihiros Tageslicht",
-  "codeowners": ["@vento909works"],
+  "bluetooth": [
+    {
+      "local_name": "DYUR*",
+      "connectable": true
+    }
+  ],
+  "codeowners": [
+    "@vento909works"
+  ],
   "config_flow": true,
-  "dependencies": ["bluetooth", "http"],
-  "bluetooth": [{"local_name": "DYUR*", "connectable": true}],
+  "dependencies": [
+    "bluetooth",
+    "http"
+  ],
   "documentation": "https://github.com/vento909works/chihiros-tageslicht",
   "integration_type": "device",
   "iot_class": "assumed_state",
   "issue_tracker": "https://github.com/vento909works/chihiros-tageslicht/issues",
-  "requirements": ["bleak-retry-connector==4.6.1"],
+  "requirements": [
+    "bleak-retry-connector==4.6.1"
+  ],
   "version": "0.1.0-beta.1"
 }
