@@ -51,3 +51,11 @@ node --check custom_components/chihiros_daylight/frontend/chihiros-daylight-card
 Die GitHub-Workflowdatei führt diese Tests unter Linux aus und erstellt beide
 ZIP-Pakete als Workflow-Artefakt. Eine grüne lokale Prüfung ersetzt keinen
 erfolgreichen GitHub-Lauf. Vor dem ersten Push ist dort noch kein Lauf vorhanden.
+
+## Ergänzung 0.1.0-beta.2
+
+Die 28 automatisierten Tests bestehen weiterhin mit bleak 3.1.0 und
+bleak-retry-connector 4.7.1. HACS und hassfest sind als getrennte Jobs im Workflow
+`Marketplace validation` eingerichtet. Die Ergebnisse sind in GitHub Actions
+öffentlich einsehbar. Der oben beschriebene offene HA-/Hardware-Teststand gilt
+weiterhin; die laufende YAML-Steuerung des Besitzers wurde nicht ersetzt.
