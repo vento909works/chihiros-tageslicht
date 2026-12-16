@@ -6,10 +6,13 @@ Unofficial Home Assistant integration for Chihiros RGB aquarium lights, with a
 bundled Bluetooth driver and responsive dashboard card. No separate Chihiros
 integration or third-party dashboard card is required.
 
-**Beta 0.1.0-beta.2:** 28 automated tests pass, including the bundled driver
-against a recording transport. A complete Home Assistant boot and physical lamp
-acceptance test of this new integration are still outstanding. The owner's
-previous YAML controller and this integration are different implementations.
+**Beta 0.1.0-beta.2:** 28 automated tests pass. Initial real-system tests with a
+Universal RGB Nano 30 on Home Assistant OS 2026.11.3 also passed: setup, real
+Bluetooth commands, manual/off modes, automatic day and fade phases, and recovery
+after a Home Assistant restart. Lamp power-loss recovery, out-of-range Bluetooth
+recovery and long-term operation remain unverified. See the
+[test report](docs/TESTING.md) for scope and limits. The previous YAML controller
+and this integration are different implementations.
 
 [![Open in Home Assistant](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vento909works&repository=chihiros-tageslicht&category=integration)
 

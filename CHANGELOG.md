@@ -9,7 +9,9 @@
 - Lizenzhinweise auch direkt im installierten Integrationsordner.
 - 28 Tests mit bleak 3.1.0 und bleak-retry-connector 4.7.1 bestanden.
 
-Die vollständige HA-/Hardware-Abnahme steht weiterhin aus.
+Erste Praxistests unter HA OS 2026.11.3 mit der Nano 30 am 16. Dezember 2026
+bestanden; Stromausfall-, Reichweiten- und Langzeittests bleiben offen.
+Siehe `docs/TESTING.md`.
 
 ## 0.1.0-beta.1 — 2026-12-16
 
