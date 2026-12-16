@@ -1,5 +1,7 @@
 # Chihiros Tageslicht
 
+[English](README.en.md) · [Beta testen](docs/BETA_TESTING.md) · [Fehler melden](https://github.com/vento909works/chihiros-tageslicht/issues/new/choose)
+
 **Inoffizielle Tageslichtsteuerung für Chihiros-Lampen.** Dieses unabhängige
 Community-Projekt ist weder ein Produkt von Chihiros noch von Home Assistant
 oder der Open Home Foundation und wird von diesen nicht herausgegeben oder
@@ -143,6 +145,11 @@ Betrieb zweier Steuerungen derselben Lampe ist zu vermeiden. Die Einrichtung
 prüft eine noch aktive ältere `chihiros`-Integration und fordert deren Deaktivierung.
 
 ## Verteilung und Updates
+
+Die [Aufnahme in den HACS-/Marketplace-Katalog ist beantragt](https://github.com/hacs/default/pull/16509).
+Bis zur Freigabe lässt sich das Projekt über den Installationsknopf oben als
+benutzerdefiniertes Repository hinzufügen. Freiwillige Tester können Ergebnisse
+anhand der [Testanleitung](docs/BETA_TESTING.md) melden.
 
 Dieses Repository ist für die Verteilung als ZIP und als benutzerdefiniertes
 Integrations-Repository vorbereitet. Das ist **keine Zusage einer Aufnahme in den
