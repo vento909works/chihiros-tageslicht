@@ -24,8 +24,9 @@ Hardwaretest der neuen Integration.*
 **Version 0.1.0-beta.2 — Vorabversion.** Erste Praxistests der neuen Integration
 mit einer Universal RGB Nano 30 unter Home Assistant OS 2026.11.3 sind bestanden:
 Einrichtung, echte Bluetooth-Befehle, Manuell, Aus, Automatik mit Dimmphasen und
-Wiederaufnahme nach HA-Neustart. Stromunterbrechung der Lampe, Reichweitenverlust
-und Langzeitbetrieb sind noch offen. Einzelheiten und Grenzen im
+Wiederaufnahme nach HA-Neustart sowie automatischer Lichtbeginn nach einer
+zehnsekündigen Stromunterbrechung der Lampe. Reichweitenverlust, längere
+Stromtrennung und Langzeitbetrieb sind noch offen. Einzelheiten und Grenzen im
 [Testbericht](docs/TESTING.md). Automatisierte Tests allein ersetzen keine
 Hardware-Abnahme.
 

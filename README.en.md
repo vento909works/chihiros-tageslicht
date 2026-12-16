@@ -9,8 +9,10 @@ integration or third-party dashboard card is required.
 **Beta 0.1.0-beta.2:** 28 automated tests pass. Initial real-system tests with a
 Universal RGB Nano 30 on Home Assistant OS 2026.11.3 also passed: setup, real
 Bluetooth commands, manual/off modes, automatic day and fade phases, and recovery
-after a Home Assistant restart. Lamp power-loss recovery, out-of-range Bluetooth
-recovery and long-term operation remain unverified. See the
+after a Home Assistant restart. A ten-second lamp power interruption was tested
+in manual mode and before an automatic start; the user confirmed visible light
+again. Longer power interruptions, out-of-range Bluetooth recovery and long-term
+operation remain unverified. See the
 [test report](docs/TESTING.md) for scope and limits. The previous YAML controller
 and this integration are different implementations.
 
