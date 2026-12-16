@@ -66,13 +66,35 @@ Sensorwert der Lichtabgabe. Es wird keine vollständige Hardwarefreigabe behaupt
 
 ## Noch offen
 
-- Physische Stromunterbrechung der Lampe mit Uhrzeitverlust und Wiederaufnahme.
+- Wiederholung der Stromtests über längere Trennzeiten und verschiedene Tagesphasen.
 - Bluetooth außerhalb der Reichweite: echte Unterbrechung, Fehleranzeige und
   anschließende Wiederverbindung. Bislang nur automatisiert simuliert.
 - Vollständiger Tageszyklus, Langzeitbetrieb und realer Verlauf über Mitternacht.
 - Bedienung auf einem physischen Android-/iOS-Gerät.
 - Andere RGB-Lampen und Bluetooth-Proxys benötigen eigene Hardwaretests.
 - Installation durch einen weiteren Nutzer auf einem anderen System.
+
+## Ergänzung: physische Stromunterbrechung bestanden
+
+Am 16. Dezember wurde die Lampe durch den Nutzer jeweils etwa zehn Sekunden
+vom Strom getrennt und wieder angeschlossen:
+
+- Manuell, RGB jeweils 5 %: Nutzer bestätigt erneutes Leuchten mit der
+  eingestellten niedrigen Helligkeit. Erneute erfolgreiche Bluetooth-Übertragung
+  ohne Treiberfehler; anschließender Wechsel auf Automatik ebenfalls steuerbar.
+- Automatik: vor der Unterbrechung Lichtbeginn 14:08 Uhr, Aufgang eine Minute,
+  RGB jeweils 5 % eingestellt. Die Lampe sollte zunächst aus bleiben.
+  Ohne manuellen Einschaltbefehl nach dem Wiedereinstecken wechselte die
+  Integration über Sonnenaufgang auf Tag und sendete um 14:09:56 Uhr erfolgreich
+  `[13,13,13]`, ohne Treiberfehler. Nutzer bestätigt anschließend sichtbares Licht.
+
+Die Minutentaktung der Steuerung verschiebt den Übergang innerhalb ihres
+Abfrageintervalls; der Zielwert wurde nach dem rechnerischen Ende um 14:09
+gesendet. Die Tests bestätigen Wiederaufnahme in diesem Aufbau. Ob der
+Lampenspeicher nach zehn Sekunden tatsächlich seine Uhrzeit verloren hatte,
+wurde nicht separat ausgelesen. Längere Stromtrennung und weitere Tagesphasen
+sind deshalb nicht als geprüft anzusehen. Nach beiden Tests wurde die bisherige
+Steuerung mit den ursprünglichen Einstellungen wiederhergestellt.
 
 ## Reproduzieren
 
