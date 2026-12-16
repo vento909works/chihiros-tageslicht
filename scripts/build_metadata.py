@@ -34,5 +34,5 @@ for language,names in (("de",names_de),("en",names_en)):
     }
     target=COMPONENT/"translations"/f"{language}.json"
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    if language=="en":(COMPONENT/"strings.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    target.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8",newline="\n")
+    if language=="en":(COMPONENT/"strings.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8",newline="\n")
