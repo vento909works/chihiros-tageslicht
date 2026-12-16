@@ -19,7 +19,7 @@ dieses Projekts. Die neue eigenständige Beta-Karte enthält dieselben grundlege
 Bedienfunktionen, hat aber eine eigene Darstellung. Das Bild belegt keinen
 Hardwaretest der neuen Integration.*
 
-**Version 0.1.0-beta.1 — erste Vorabversion.** Die ursprüngliche YAML-Steuerung
+**Version 0.1.0-beta.2 — Vorabversion.** Die ursprüngliche YAML-Steuerung
 wurde mit einer Universal RGB Nano 30 genutzt. Die neue eigenständige Integration
 muss vor einer stabilen Veröffentlichung noch an echter Hardware in Home
 Assistant abgenommen werden. Automatisierte Tests simulieren Bluetooth; sie
@@ -102,7 +102,7 @@ eintragen, wenn sie nicht bereits eingetragen ist:
    hinzufügen:
 
    ```text
-   /chihiros_daylight/chihiros-daylight-card.js?v=0.1.0-beta.1
+   /chihiros_daylight/chihiros-daylight-card.js?v=0.1.0-beta.2
    ```
 
 3. Dashboard neu laden, bearbeiten und **Chihiros Tageslicht** als Karte auswählen.

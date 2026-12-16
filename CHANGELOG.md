@@ -1,5 +1,16 @@
 # Änderungen
 
+## 0.1.0-beta.2 — 2026-12-16
+
+- HACS- und hassfest-Prüfungen als GitHub Actions ergänzt.
+- Eigenes Projekticon ohne Herstellerlogos.
+- UI-Konfigurationsschema ausdrücklich deklariert.
+- Bluetooth-Abhängigkeit folgt den Home-Assistant-Aktualisierungen.
+- Lizenzhinweise auch direkt im installierten Integrationsordner.
+- 28 Tests mit bleak 3.1.0 und bleak-retry-connector 4.7.1 bestanden.
+
+Die vollständige HA-/Hardware-Abnahme steht weiterhin aus.
+
 ## 0.1.0-beta.1 — 2026-12-16
 
 - Eigenständige Bluetooth-Integration mit eingebautem MIT-Treiber.
