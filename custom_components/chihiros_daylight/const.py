@@ -1,7 +1,7 @@
 """Constants for the independent Chihiros daylight scheduler."""
 
 DOMAIN = "chihiros_daylight"
-VERSION = "0.1.0-beta.1"
+VERSION = "0.1.0-beta.2"
 PLATFORMS = ["number", "select", "time", "switch", "sensor"]
 CONF_ADDRESS = "address"
 DEFAULTS = {
