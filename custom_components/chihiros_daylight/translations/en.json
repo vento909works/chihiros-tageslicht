@@ -1,0 +1,76 @@
+{
+  "title": "Chihiros Tageslicht",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select Chihiros lamp",
+        "data": {
+          "address": "Bluetooth lamp"
+        }
+      },
+      "confirm": {
+        "title": "Chihiros Tageslicht",
+        "description": "{name}: Bluetooth driver, daily scheduler and card are included. Control starts disabled.",
+        "data": {
+          "name": "Name"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This lamp is already configured.",
+      "no_devices": "No supported RGB lamp found. Enable Home Assistant Bluetooth, power the lamp and close the manufacturer's app, then retry.",
+      "not_supported": "This model is not supported by this version.",
+      "other_controller": "The previous Chihiros integration is active for this lamp. Disable its device entry first so that only one integration controls Bluetooth."
+    }
+  },
+  "entity": {
+    "number": {
+      "duration": {
+        "name": "Total light duration"
+      },
+      "sunrise": {
+        "name": "Sunrise"
+      },
+      "sunset": {
+        "name": "Sunset"
+      },
+      "red": {
+        "name": "Red"
+      },
+      "green": {
+        "name": "Green"
+      },
+      "blue": {
+        "name": "Blue"
+      },
+      "brightness": {
+        "name": "Master brightness"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Operating mode",
+        "state": {
+          "off": "Off",
+          "automatic": "Automatic",
+          "manual": "Manual"
+        }
+      }
+    },
+    "time": {
+      "start": {
+        "name": "Light start"
+      }
+    },
+    "switch": {
+      "enabled": {
+        "name": "Daily control enabled"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status"
+      }
+    }
+  }
+}
