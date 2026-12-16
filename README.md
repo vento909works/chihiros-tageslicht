@@ -1,5 +1,11 @@
 # Chihiros Tageslicht
 
+**Inoffizielle Tageslichtsteuerung für Chihiros-Lampen.** Dieses unabhängige
+Community-Projekt ist weder ein Produkt von Chihiros noch von Home Assistant
+oder der Open Home Foundation und wird von diesen nicht herausgegeben oder
+als offiziell unterstützt dargestellt. Produktnamen dienen der Beschreibung
+der Kompatibilität; die jeweiligen Kennzeichenrechte bleiben unberührt.
+
 Eigenständige Home-Assistant-Integration mit Bluetooth-Treiber und kompakter
 Bedienkarte für Chihiros-RGB-Aquarienlampen. Eine Installation, keine zusätzliche
 Chihiros-Integration, keine zusätzlichen Custom Cards.
