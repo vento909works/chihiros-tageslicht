@@ -75,9 +75,12 @@ class ChihirosDaylightCard extends HTMLElement {
       .sent{margin-top:20px;font-size:14px;line-height:1.6}.sent h3{margin-bottom:8px}.values{display:flex;gap:16px;flex-wrap:wrap;font-size:18px}.subtle{font-size:12px;color:var(--secondary-text-color,#777)}.error{color:var(--error-color,#d32f2f);font-size:14px;margin:10px 0}.notice{font-size:13px;color:var(--secondary-text-color,#777);margin-top:10px}[hidden]{display:none!important}
       @media(max-width:620px){.layout{grid-template-columns:1fr;gap:20px}ha-card{padding:16px}.channels{gap:10px}h2{font-size:21px}.channel{padding:10px}.stepper output{min-width:82px}}
       @container(max-width:620px){.layout{grid-template-columns:1fr;gap:20px}}
+      #mode{flex:1;text-align:left;padding:10px 14px;font-size:16px}#mode::after{content:' ▾';float:right}
+      dialog{color:var(--primary-text-color);background:var(--card-background-color,#fff);border:1px solid var(--divider-color,#ddd);border-radius:12px;padding:12px;width:380px;max-width:calc(100vw - 32px);max-height:calc(100dvh - 40px);font:14px sans-serif}dialog::backdrop{background:#0005}
+      dialog button{font-size:15px;padding:10px;min-height:44px;background:transparent}dialog .profile-row{display:flex;align-items:center}dialog .profile-pick{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left}dialog .wide{width:100%;text-align:left}dialog label{display:block;margin:12px 0 6px}dialog input,dialog select{width:100%;padding:12px;font:16px sans-serif;color:inherit;background:var(--secondary-background-color);border:1px solid var(--divider-color);border-radius:6px;min-height:44px}dialog .profile-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}dialog .add-profile{color:var(--primary-color,#03a9f4)}
     </style><ha-card>
       <h2 id="title"></h2><div id="missing" class="error" hidden>Statussensor nicht gefunden. Bitte die Integration einrichten und den richtigen Sensor auswählen.</div>
-      <div id="body"><div class="top"><label class="ownership"><input id="enabled" type="checkbox">Tagessteuerung aktiv</label><select id="mode" aria-label="Betriebsart"><option value="off">Aus</option><option value="automatic">Automatik</option><option value="manual">Manuell</option></select></div>
+      <div id="body"><div class="top"><label class="ownership"><input id="enabled" type="checkbox">Tagessteuerung aktiv</label><button id="mode" aria-label="Betriebsart" aria-haspopup="dialog"></button></div><dialog id="profiles" aria-label="Betriebsart und Profile"></dialog>
       <div class="layout"><section><h3>Tagesverlauf</h3><svg id="chart" viewBox="0 0 624 168" role="img" aria-label="Geplanter Tagesverlauf der drei Farbkanäle"></svg><div class="times">${['Beginn','Tag','Abdimmen','Nacht'].map((name,i)=>`<span><b id="time${i}"></b><br>${name}</span>`).join('')}</div>
       <h3>Tagesrhythmus</h3><div class="row"><label class="label" for="start">Lichtbeginn</label><input id="start" type="time" step="60" aria-label="Lichtbeginn"></div>
       <div class="row"><span class="label">Lichtdauer gesamt</span><div class="stepper"><button data-key="duration" data-delta="-0.5" aria-label="Lichtdauer um 30 Minuten verkürzen">−</button><output id="duration" aria-live="polite"></output><button data-key="duration" data-delta="0.5" aria-label="Lichtdauer um 30 Minuten verlängern">+</button></div></div>
@@ -86,7 +89,7 @@ class ChihirosDaylightCard extends HTMLElement {
       <div class="sent"><h3>Aktuell an die Lampe gesendet</h3><div id="sent" class="values"></div><div id="lastSent" class="subtle"></div><div id="phase" class="subtle"></div></div></section></div>
       <div id="error" class="error" role="alert" hidden></div><div id="disabledNote" class="notice" hidden>Steuerung deaktiviert. Die Lampe behält ihren letzten Zustand. Zum Ausschalten „Aus“ bei aktiver Tagessteuerung wählen.</div></div></ha-card>`;
     root.querySelector('#enabled').addEventListener('change', e => this._write('enabled', e.target.checked));
-    root.querySelector('#mode').addEventListener('change', e => this._write('mode', e.target.value));
+    root.querySelector('#mode').addEventListener('click', () => this._profileMenu());
     root.querySelector('#start').addEventListener('change', e => { if(e.target.value) this._write('start', e.target.value + ':00'); });
     for (const key of ['sunrise','sunset','red','green','blue','brightness']) {
       root.querySelector('#'+key).addEventListener('change', e => {
@@ -98,6 +101,48 @@ class ChihirosDaylightCard extends HTMLElement {
       const key = button.dataset.key, state = this._state?.attributes.settings;
       if(state) this._write(key, Number(state[key]) + Number(button.dataset.delta));
     }));
+  }
+  _node(tag, text, parent) {
+    const node=document.createElement(tag);if(text!==undefined) node.textContent=text;if(parent)parent.append(node);return node;
+  }
+  _profileButton(text,parent,fn,label) {
+    const button=this._node('button',text,parent);button.type='button';if(label){button.setAttribute('aria-label',label);button.title=label;}button.addEventListener('click',fn);return button;
+  }
+  _profileDialog() {
+    const dialog=this.shadowRoot.querySelector('#profiles');dialog.replaceChildren();if(!dialog.open)dialog.showModal();return dialog;
+  }
+  _profileMenu() {
+    const dialog=this._profileDialog();
+    this._profileButton('Aus',dialog,async()=>{if(this._profileBusy)return;await this._write('mode','off');if(!this._localError)dialog.close();}).className='wide';
+    for(const [name,profile] of Object.entries(this._state?.attributes.profiles||{})) {
+      const row=this._node('div',undefined,dialog);row.className='profile-row';
+      this._profileButton(name,row,async()=>{await this._write('mode','profile:'+name);if(!this._localError)dialog.close();},'Profil '+name+' laden').className='profile-pick';
+      this._profileButton('✎',row,()=>this._profileForm(name,profile),'Profil '+name+' umbenennen');
+      this._profileButton('×',row,()=>this._deleteProfile(name),'Profil '+name+' löschen');
+    }
+    this._profileButton('+ Neues Profil',dialog,()=>this._profileForm(),'Neues Profil hinzufügen').className='wide add-profile';
+    this._profileButton('Schließen',dialog,()=>dialog.close()).className='wide';
+  }
+  _profileForm(name,profile) {
+    const dialog=this._profileDialog();this._node('h3',name?'Profil umbenennen':'Neues Profil',dialog);
+    const label=this._node('label','Profilname',dialog);label.htmlFor='profile-name';const input=this._node('input',undefined,dialog);input.id='profile-name';input.maxLength=40;input.value=name||'';
+    let mode;
+    if(!name){const label=this._node('label','Steuerung',dialog);label.htmlFor='profile-kind';mode=this._node('select',undefined,dialog);mode.id='profile-kind';for(const [v,t] of [['automatic','Tagesplan'],['manual','Dauerlicht']]){const o=this._node('option',t,mode);o.value=v;}mode.value=this._state.attributes.settings.mode==='manual'?'manual':'automatic';this._node('p','Speichert die aktuellen Zeiten, Farben und die Helligkeit. Änderungen werden danach automatisch in diesem Profil gespeichert.',dialog);}
+    const error=this._node('p','',dialog);error.className='error';error.setAttribute('role','alert');const actions=this._node('div',undefined,dialog);actions.className='profile-actions';
+    this._profileButton('Abbrechen',actions,()=>this._profileMenu());
+    const save=this._profileButton(name?'Umbenennen':'Speichern',actions,()=>this._profileAction(name?'rename_profile':'save_profile',name?{name,new_name:input.value.trim()}:{name:input.value.trim(),mode:mode.value},error));
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save.click();}});input.focus();input.select();
+  }
+  _deleteProfile(name) {
+    const dialog=this._profileDialog();this._node('h3','Profil löschen?',dialog);this._node('p','„'+name+'“ löschen? Ein aktives Profil wird ausgeschaltet.',dialog);const error=this._node('p','',dialog);error.className='error';error.setAttribute('role','alert');const actions=this._node('div',undefined,dialog);actions.className='profile-actions';this._profileButton('Abbrechen',actions,()=>this._profileMenu());this._profileButton('Löschen',actions,()=>this._profileAction('delete_profile',{name},error));
+  }
+  async _profileAction(service,args,error) {
+    if(this._profileBusy)return;
+    if(this._pending.size){error.textContent='Bitte warten, bis die letzte Änderung gespeichert wurde.';return;}
+    this._profileBusy=true;error.textContent='';
+    try {await this._hass.callService('chihiros_daylight',service,{controller_id:this._state.attributes.controller_id,...args});this.shadowRoot.querySelector('#profiles').close();}
+    catch(e){error.textContent=e.message||String(e);}
+    finally{this._profileBusy=false;}
   }
   async _write(key, value) {
     const entity = this._state?.attributes.entities?.[key];
@@ -128,7 +173,8 @@ class ChihirosDaylightCard extends HTMLElement {
     if(signature===this._signature) return;
     this._signature=signature;
     const a=state.attributes, s=a.settings;
-    for(const key of ['mode','start','sunrise','sunset','red','green','blue','brightness']) {
+    root.querySelector('#mode').textContent=a.active_profile || 'Aus';
+    for(const key of ['start','sunrise','sunset','red','green','blue','brightness']) {
       const input=root.querySelector('#'+key);
       if(root.activeElement!==input) input.value=key==='start'?s.start.slice(0,5):s[key];
     }
