@@ -93,6 +93,57 @@ class ControllerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.lamp.commands,[])
         self.assertIsNone(self.controller.sent_rgb)
 
+    async def test_profiles_keep_independent_settings_across_switch_and_restart(self):
+        c = self.controller
+        c.select_profile('Mein Tagesplan')
+        c.set_value('sunrise', 100)
+        c.set_value('duration', 7.5)
+        c.select_profile('Vollgas')
+        c.set_value('sunrise', 30)
+        c.set_value('red', 90)
+        c.select_profile('Mein Tagesplan')
+        self.assertEqual((c.settings['sunrise'], c.settings['duration'], c.settings['red']), (100, 7.5, 40))
+        c.set_value('mode', 'off')
+        self.assertIsNone(c.active_profile)
+        self.assertEqual(c.profiles['Mein Tagesplan']['mode'], 'automatic')
+        await c.async_stop()
+        restored = Controller(SimpleNamespace(), FakeEntry(), FakeLamp())
+        await restored.async_load()
+        self.assertIsNone(restored.active_profile)
+        restored.select_profile('Vollgas')
+        self.assertEqual((restored.settings['sunrise'], restored.settings['red']), (30, 90))
+        restored.select_profile('Mein Tagesplan')
+        self.assertEqual(restored.settings['sunrise'], 100)
+        self.assertFalse(restored.settings['enabled'])
+        await restored.async_stop()
+
+    async def test_profile_management_validates_before_mutation(self):
+        c = self.controller
+        c.save_profile('Abend <warm>', 'manual')
+        c.set_value('brightness', 15)
+        c.rename_profile('Abend <warm>', 'Abend')
+        self.assertEqual(c.active_profile, 'Abend')
+        self.assertEqual(c.profiles['Abend']['brightness'], 15)
+        before = deepcopy(c._saved())
+        for action in (lambda: c.save_profile('abend'), lambda: c.rename_profile('Abend', 'Aus'),
+                       lambda: c.save_profile('bad', 'off'), lambda: c.select_profile('missing')):
+            with self.assertRaises(ValueError):
+                action()
+            self.assertEqual(c._saved(), before)
+        c.delete_profile('Abend')
+        self.assertEqual(c.settings['mode'], 'off')
+        self.assertIsNone(c.active_profile)
+        self.assertNotIn('Abend', c.profiles)
+
+    async def test_legacy_migration_preserves_manual_output_and_ownership(self):
+        saved = {**self.controller.settings, 'mode': 'manual', 'red': 5, 'enabled': True}
+        MemoryStore.database[self.controller.store.key] = saved
+        await self.controller.async_load()
+        self.assertEqual(self.controller.active_profile, 'Vollgas')
+        self.assertEqual(self.controller.profiles['Vollgas']['red'], 5)
+        self.assertTrue(self.controller.settings['enabled'])
+        self.assertNotIn('enabled', self.controller.profiles['Vollgas'])
+
     async def test_enabled_and_off_send_zero(self):
         self.controller.settings.update(enabled=True,mode="off")
         await self.controller.async_apply(True)
