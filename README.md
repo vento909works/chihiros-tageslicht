@@ -21,7 +21,7 @@ dieses Projekts. Die neue eigenständige Beta-Karte enthält dieselben grundlege
 Bedienfunktionen, hat aber eine eigene Darstellung. Das Bild belegt keinen
 Hardwaretest der neuen Integration.*
 
-**Version 0.1.0-beta.2 — Vorabversion.** Erste Praxistests der neuen Integration
+**Version 0.1.0-beta.3 — Vorabversion.** Die neue Profilverwaltung wurde mit automatisierten Tests geprüft; ein Hardwaretest dieser Version steht noch aus. Erste Praxistests der vorherigen Version der Integration
 mit einer Universal RGB Nano 30 unter Home Assistant OS 2026.11.3 sind bestanden:
 Einrichtung, echte Bluetooth-Befehle, Manuell, Aus, Automatik mit Dimmphasen und
 Wiederaufnahme nach HA-Neustart sowie automatischer Lichtbeginn nach einer
@@ -34,7 +34,11 @@ Hardware-Abnahme.
 
 - Direkte Bluetooth-Kommunikation über den eingebauten, offen lizenzierten Treiber.
 - Lampenauswahl über Home Assistants Bluetooth-Erkennung.
-- Automatik, Manuell und Aus.
+- Auswahl: **Aus**, **Mein Tagesplan**, **Vollgas** und eigene Profile.
+- Bis zu 20 unabhängige Profile; Änderungen werden automatisch im ausgewählten Profil gespeichert.
+- Profile direkt im Betriebsart-Menü anlegen, umbenennen und löschen.
+- Neue Profile als **Tagesplan** (zeitgesteuert) oder **Dauerlicht** anlegen.
+- „Aus“ schaltet ab, ohne die gespeicherten Profile zu verändern.
 - Lichtbeginn als Uhrzeit, Gesamtdauer in **30-Minuten-Schritten**.
 - Getrennte Dauer für Sonnenaufgang und Sonnenuntergang.
 - Rot, Grün, Blau und Gesamthelligkeit, jeweils 0–100 %.
@@ -107,7 +111,7 @@ eintragen, wenn sie nicht bereits eingetragen ist:
    hinzufügen:
 
    ```text
-   /chihiros_daylight/chihiros-daylight-card.js?v=0.1.0-beta.2
+   /chihiros_daylight/chihiros-daylight-card.js?v=0.1.0-beta.3
    ```
 
 3. Dashboard neu laden, bearbeiten und **Chihiros Tageslicht** als Karte auswählen.
@@ -129,8 +133,9 @@ Es sind weder button-card noch andere zusätzliche Karten erforderlich.
 - **Tagessteuerung aktiv** übergibt die Lampe an diese Integration. Deaktivieren
   beendet die Steuerung und gibt die Verbindung frei; es schaltet die Lampe nicht
   aus. Zum Ausschalten bei aktiver Steuerung die Betriebsart **Aus** wählen.
-- **Automatik** verwendet den eingestellten Tagesverlauf.
-- **Manuell** verwendet RGB und Gesamthelligkeit ohne Zeitplan.
+- **Mein Tagesplan** verwendet den gespeicherten Tagesverlauf.
+- **Vollgas** ist ein separates Dauerlicht-Profil. Beide Profile können unabhängig geändert werden.
+- **+ Neues Profil** legt ein Profil aus den aktuellen Werten an. Stift und Löschsymbol stehen neben jedem Profil im Menü. Löschen des aktiven Profils schaltet aus.
 - **Lichtdauer gesamt** umfasst Sonnenaufgang und Sonnenuntergang. Beispiel:
   Beginn 15:00, Dauer 7 h, je 30 min Dimmen: Tageslicht von 15:30 bis 21:30,
   anschließend Sonnenuntergang bis 22:00.

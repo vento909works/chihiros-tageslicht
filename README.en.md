@@ -6,7 +6,7 @@ Unofficial Home Assistant integration for Chihiros RGB aquarium lights, with a
 bundled Bluetooth driver and responsive dashboard card. No separate Chihiros
 integration or third-party dashboard card is required.
 
-**Beta 0.1.0-beta.2:** 28 automated tests pass. Initial real-system tests with a
+**Beta 0.1.0-beta.3:** 28 automated tests pass. Initial real-system tests with a
 Universal RGB Nano 30 on Home Assistant OS 2026.11.3 also passed: setup, real
 Bluetooth commands, manual/off modes, automatic day and fade phases, and recovery
 after a Home Assistant restart. A ten-second lamp power interruption was tested
@@ -76,7 +76,7 @@ Add this JavaScript module under Settings → Dashboards → Resources (enable
 advanced mode in your profile if necessary):
 
 ```text
-/chihiros_daylight/chihiros-daylight-card.js?v=0.1.0-beta.2
+/chihiros_daylight/chihiros-daylight-card.js?v=0.1.0-beta.3
 ```
 
 Reload the dashboard and select the Chihiros Tageslicht card. Choose the status
@@ -117,3 +117,7 @@ MIT. The unchanged Bluetooth runtime from **TheMicDiet/chihiros-led-control** is
 included with its MIT notice. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 This independent community project is not made or officially supported by
 Chihiros, Home Assistant or the Open Home Foundation.
+
+## Profiles (beta.3)
+
+The mode menu contains Off, My daily schedule (Mein Tagesplan), Full power (Vollgas), and user profiles. Create, rename and delete up to 20 profiles inside the menu. Choose scheduled or continuous light when creating a profile. Settings are automatically saved to the active profile; Off does not overwrite it. Existing settings migrate on update; Bluetooth ownership remains unchanged. Profile persistence and independent settings have automated coverage. Hardware tests documented for beta.2 do not constitute a hardware test of beta.3.

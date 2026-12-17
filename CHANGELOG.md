@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.1.0-beta.3 — 2026-12-17
+
+- Betriebsart-Menü auf Aus und unabhängige Profile vereinfacht; keine doppelten Automatik-/Manuell-Einträge.
+- Mein Tagesplan und Vollgas als Ausgangsprofile; bis zu 20 eigene Profile.
+- Anlegen, Umbenennen und Löschen direkt im Menü; Tagesplan oder Dauerlicht beim Anlegen.
+- Regleränderungen werden atomar im aktiven Profil gespeichert. Aus überschreibt kein Profil.
+- Persistente Profile und aktive Auswahl, Migration bestehender Einstellungen und weitere Komponententests.
+- 31 automatisierte Tests bestanden; Hardwaretest der neuen eigenständigen Version noch offen.
+
 ## 0.1.0-beta.2 — 2026-12-16
 
 - HACS- und hassfest-Prüfungen als GitHub Actions ergänzt.
