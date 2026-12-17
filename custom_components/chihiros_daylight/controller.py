@@ -29,6 +29,8 @@ class DaylightController:
         self.backend = backend or BluetoothLamp(hass, entry.data[CONF_ADDRESS], entry.data["device_name"])
         self.store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}")
         self.settings = restored_settings(None)
+        self.profiles = {}
+        self.active_profile = None
         self.entities = {}
         self.listeners = set()
         self.sent_rgb = None
@@ -43,7 +45,104 @@ class DaylightController:
         self._unsubs = []
 
     async def async_load(self):
-        self.settings = restored_settings(await self.store.async_load())
+        saved = await self.store.async_load()
+        self.settings = restored_settings(saved)
+        if isinstance(saved, dict) and isinstance(saved.get('_profiles'), dict):
+            for name, profile in saved['_profiles'].items():
+                try:
+                    self.profiles[self._name(name)] = self._profile(profile)
+                except (ValueError, TypeError, OverflowError):
+                    continue
+            active = saved.get('_active_profile')
+            if isinstance(active, str) and active in self.profiles and self.settings['mode'] != 'off':
+                self.active_profile = active
+                self.settings.update(self.profiles[active])
+            else:
+                self.active_profile = None
+                self.settings['mode'] = 'off'
+        else:
+            normal = self._snapshot()
+            normal['mode'] = 'automatic'
+            full = {**normal, 'mode': 'manual', 'red': 100.0, 'green': 100.0, 'blue': 100.0, 'brightness': 100.0}
+            if self.settings['mode'] == 'manual':
+                full = self._snapshot()
+            self.profiles = {'Mein Tagesplan': normal, 'Vollgas': full}
+            self.active_profile = {'automatic': 'Mein Tagesplan', 'manual': 'Vollgas'}.get(self.settings['mode'])
+
+    def _snapshot(self):
+        return {key: value for key, value in self.settings.items() if key != 'enabled'}
+
+    @staticmethod
+    def _name(name):
+        if not isinstance(name, str) or not name.strip() or len(name.strip()) > 40:
+            raise ValueError('Profile name must contain 1–40 characters')
+        name = name.strip()
+        if name.casefold() in {'off', 'aus'}:
+            raise ValueError('This profile name is reserved')
+        return name
+
+    def _profile(self, profile):
+        keys = set(self.settings) - {'enabled'}
+        if not isinstance(profile, dict) or set(profile) != keys:
+            raise ValueError('Incomplete profile')
+        result = {key: validate(key, profile[key]) for key in keys}
+        if result['mode'] not in ('automatic', 'manual'):
+            raise ValueError('A profile must be automatic or manual')
+        return result
+
+    def _saved(self):
+        # Extra keys are ignored by older versions: existing settings stay compatible.
+        return {**self.settings, '_profiles': {n: dict(p) for n, p in self.profiles.items()},
+                '_active_profile': self.active_profile}
+
+    def _changed(self):
+        self.store.async_delay_save(self._saved, 1)
+        self.notify()
+        self.request(force=True)
+
+    @callback
+    def select_profile(self, name):
+        if name not in self.profiles:
+            raise ValueError('Unknown profile')
+        profile = self._profile(self.profiles[name])
+        self.settings.update(profile)
+        self.active_profile = name
+        self._changed()
+
+    @callback
+    def save_profile(self, name, mode='automatic'):
+        name = self._name(name)
+        if any(n.casefold() == name.casefold() for n in self.profiles):
+            raise ValueError('Profile name already exists')
+        if len(self.profiles) >= 20:
+            raise ValueError('All 20 profile slots are occupied')
+        profile = self._profile({**self._snapshot(), 'mode': mode})
+        self.profiles[name] = profile
+        self.settings.update(profile)
+        self.active_profile = name
+        self._changed()
+
+    @callback
+    def rename_profile(self, name, new_name):
+        if name not in self.profiles:
+            raise ValueError('Unknown profile')
+        new_name = self._name(new_name)
+        if any(n != name and n.casefold() == new_name.casefold() for n in self.profiles):
+            raise ValueError('Profile name already exists')
+        self.profiles = {new_name if n == name else n: p for n, p in self.profiles.items()}
+        if self.active_profile == name:
+            self.active_profile = new_name
+        self._changed()
+
+    @callback
+    def delete_profile(self, name):
+        if name not in self.profiles:
+            raise ValueError('Unknown profile')
+        del self.profiles[name]
+        if self.active_profile == name:
+            self.active_profile = None
+            self.settings['mode'] = 'off'
+        self._changed()
 
     @property
     def output(self):
@@ -63,9 +162,11 @@ class DaylightController:
     @callback
     def set_value(self, key, value):
         self.settings[key] = validate(key, value)
-        self.store.async_delay_save(lambda: dict(self.settings), 1)
-        self.notify()
-        self.request(force=True)
+        if key == 'mode':
+            self.active_profile = None
+        elif key != 'enabled' and self.active_profile in self.profiles:
+            self.profiles[self.active_profile] = self._snapshot()
+        self._changed()
 
     async def async_start(self):
         self._unsubs.append(async_track_time_interval(self.hass, self._tick, timedelta(minutes=1)))
@@ -154,7 +255,7 @@ class DaylightController:
                 await self._task
             except asyncio.CancelledError:
                 pass
-        await self.store.async_save(dict(self.settings))
+        await self.store.async_save(self._saved())
         await self.backend.disconnect()
 
     async def async_remove(self):

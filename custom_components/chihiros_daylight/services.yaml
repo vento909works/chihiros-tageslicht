@@ -1,0 +1,47 @@
+save_profile:
+  name: Create profile
+  description: Store the current lamp settings as a new independent profile. Later edits are saved automatically.
+  fields:
+    controller_id:
+      required: true
+      selector:
+        text:
+    name:
+      required: true
+      selector:
+        text:
+    mode:
+      default: automatic
+      selector:
+        select:
+          options:
+            - automatic
+            - manual
+rename_profile:
+  name: Rename profile
+  description: Rename a stored profile without changing its settings.
+  fields:
+    controller_id:
+      required: true
+      selector:
+        text:
+    name:
+      required: true
+      selector:
+        text:
+    new_name:
+      required: true
+      selector:
+        text:
+delete_profile:
+  name: Delete profile
+  description: Delete a profile. Deleting the selected profile switches the controller to Off.
+  fields:
+    controller_id:
+      required: true
+      selector:
+        text:
+    name:
+      required: true
+      selector:
+        text:

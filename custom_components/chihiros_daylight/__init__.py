@@ -1,6 +1,7 @@
 """Chihiros Tageslicht: schedules and controls for an existing RGB light."""
 
 from pathlib import Path
+import voluptuous as vol
 
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.helpers.typing import ConfigType
@@ -18,6 +19,26 @@ async def async_setup(hass, config: ConfigType) -> bool:
         StaticPathConfig("/chihiros_daylight/chihiros-daylight-card.js",
                          str(Path(__file__).parent / "frontend" / "chihiros-daylight-card.js"), False)
     ])
+    from homeassistant.exceptions import HomeAssistantError
+
+    async def profile_action(call):
+        entry = hass.config_entries.async_get_entry(call.data['controller_id'])
+        controller = getattr(entry, 'runtime_data', None) if entry and entry.domain == DOMAIN else None
+        if not isinstance(controller, DaylightController):
+            raise HomeAssistantError('Chihiros controller is not loaded')
+        args = {k: v for k, v in call.data.items() if k != 'controller_id'}
+        try:
+            getattr(controller, call.service)(**args)
+        except (ValueError, TypeError) as err:
+            raise HomeAssistantError(str(err)) from err
+
+    common = {vol.Required('controller_id'): cv.string, vol.Required('name'): cv.string}
+    for service, fields in {
+        'save_profile': {vol.Optional('mode', default='automatic'): vol.In(['automatic', 'manual'])},
+        'rename_profile': {vol.Required('new_name'): cv.string},
+        'delete_profile': {},
+    }.items():
+        hass.services.async_register(DOMAIN, service, profile_action, schema=vol.Schema({**common, **fields}))
     return True
 
 
